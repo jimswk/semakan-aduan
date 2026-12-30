@@ -4,19 +4,21 @@
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b0f19">
+  <meta name="theme-color" content="#050810">
   <title>Semakan Data Aduan | Anonymous</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #131b2e;
-      --surface-2: #1a243d;
-      --border: #2a3754;
+      --bg-overlay: rgba(5, 8, 16, 0.82);
+      --surface: rgba(15, 23, 42, 0.84);
+      --surface-2: rgba(26, 36, 61, 0.88);
+      --field-bg: rgba(9, 14, 26, 0.88);
+      --border: rgba(56, 189, 248, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.18);
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --success-bg: #14532d;
+      --success-bg: rgba(20, 83, 45, 0.85);
       --success-text: #86efac;
       --success-border: #22c55e;
       --danger: #f87171;
@@ -31,14 +33,18 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 100%, rgba(129, 140, 248, 0.10), transparent 45%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       padding-bottom: 40px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #050810;
+      background-image:
+        linear-gradient(var(--bg-overlay), rgba(5, 8, 16, 0.92)),
+        url('https://ik.imagekit.io/pyreotmgq/anonymous-hacker-binary-code-digital-art_1274288-1398.avif');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
     }
 
     .container {
@@ -47,17 +53,19 @@
       padding: 14px 14px 30px;
     }
 
-    /* Header & Anonymous Logo */
+    /* Header & Logo Anonymous */
     .top-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(135deg, #131b2e 0%, #162038 100%);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.12);
     }
 
     .brand-left {
@@ -67,22 +75,26 @@
     }
 
     .anon-logo {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
-      background: radial-gradient(circle at 30% 30%, #1e293b, #090d16);
-      border: 1px solid #38bdf8;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      background: radial-gradient(circle at 30% 30%, #162038, #060a13);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+      padding: 6px;
     }
 
-    .anon-logo svg {
-      width: 30px;
-      height: 30px;
-      fill: #38bdf8;
+    .anon-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.8));
     }
 
     .brand-text h1 {
@@ -105,9 +117,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       padding: 5px 9px;
       border-radius: 999px;
       white-space: nowrap;
@@ -116,11 +128,13 @@
     /* Search Box */
     .search-panel {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
     }
 
     .search-label {
@@ -147,9 +161,9 @@
       width: 100%;
       padding: 13px 36px 13px 14px;
       font-size: 15px;
-      background: #0c1322;
+      background: var(--field-bg);
       color: #f8fafc;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -157,7 +171,7 @@
 
     #searchInput:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
     #searchInput::placeholder {
@@ -192,7 +206,7 @@
       border-radius: 10px;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
       transition: opacity 0.2s, transform 0.1s;
     }
 
@@ -207,26 +221,29 @@
 
     .result-info {
       font-size: 12.5px;
-      color: var(--muted);
+      color: #cbd5e1;
       margin-bottom: 12px;
       padding-left: 4px;
       font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     }
 
-    /* Form Card (Mobile-first) */
+    /* Form Card (Mobile-first Glassmorphism) */
     .form-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 18px;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 14px rgba(56, 189, 248, 0.08);
     }
 
     .card-top {
-      background: linear-gradient(135deg, #17223b 0%, #10182b 100%);
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.92) 0%, rgba(16, 24, 43, 0.92) 100%);
       padding: 13px 15px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -247,9 +264,9 @@
     }
 
     .badge {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
       color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       padding: 4px 9px;
       border-radius: 6px;
       font-size: 11px;
@@ -270,8 +287,8 @@
       gap: 8px;
       padding: 10px 15px;
       background: var(--surface-2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
       font-size: 12px;
       font-weight: 800;
       color: var(--accent);
@@ -306,8 +323,8 @@
     }
 
     .field-row {
-      background: #0e1526;
-      border: 1px solid #1e2a45;
+      background: var(--field-bg);
+      border: 1px solid var(--border-soft);
       border-radius: 9px;
       padding: 9px 11px;
     }
@@ -339,10 +356,13 @@
       text-align: center;
       padding: 34px 18px;
       background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
       color: var(--muted);
       font-size: 13.5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
     .spinner {
@@ -362,26 +382,24 @@
     .footer-note {
       text-align: center;
       font-size: 11px;
-      color: #475569;
+      color: #94a3b8;
       margin-top: 24px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- Header dengan Logo Anonymous -->
+    <!-- Header dengan Logo Anonymous SVG -->
     <div class="top-brand">
       <div class="brand-left">
-        <div class="anon-logo" title="Anonymous">
-          <!-- SVG Logo Anonymous (Mask / Incognito) -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 6C17.6 6 8 16.8 8 31c0 9.3 5.2 17.4 12.8 21.5L16 58h10l2.2-5h7.6l2.2 5h10l-4.8-5.5C50.8 48.4 56 40.3 56 31 56 16.8 46.4 6 32 6zm-11 27c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm22 0c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm-11 12c-4.4 0-8-1.3-8-1.3s3.6-3.7 8-3.7 8 3.7 8 3.7-3.6 1.3-8 1.3z"/>
-          </svg>
+        <div class="anon-logo">
+          <img src="https://ik.imagekit.io/pyreotmgq/Anonymous.svg" alt="Anonymous Logo" />
         </div>
         <div class="brand-text">
           <h1>SEMAKAN ADUAN</h1>
-          <p>Sistem Rujukan & Status Aduan</p>
+          <p>Sistem Rujukan &amp; Status Aduan</p>
         </div>
       </div>
       <span class="anon-pill">Anon</span>
